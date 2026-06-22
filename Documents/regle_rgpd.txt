@@ -1,0 +1,4 @@
+Le RGPD impose que toute donnée personnelle identifiable, comme le nom, l'email, 
+la date de naissance ou le numero de securite sociale, soit traitee avec une base 
+legale claire. Les donnees de sante sont considerees comme des donnees sensibles 
+et necessitent une protection renforcee selon l'article 9 du RGPD.

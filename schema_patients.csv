@@ -1,0 +1,10 @@
+nom_colonne,exemple_valeur
+id_patient,PAT-00231
+nom_complet,Dupont Marie
+date_naissance,3/12/1985
+numero_secu,1.85031E+12
+email,marie.dupont@email.fr
+code_postal,75011
+diagnostic,Hypertension
+date_consultation,6/10/2026
+montant_remboursement,42.5

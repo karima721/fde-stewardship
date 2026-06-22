@@ -1,0 +1,4 @@
+Le data mesh est une approche decentralisee de la gestion des donnees ou chaque 
+domaine metier est responsable de ses propres donnees, traitees comme un produit. 
+Cela s'oppose a l'approche centralisee traditionnelle ou une seule equipe data 
+gere l'ensemble des donnees de l'entreprise.

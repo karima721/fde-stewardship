@@ -1,0 +1,4 @@
+Une regle de qualite de donnees definit les criteres qu'une donnee doit respecter 
+pour etre consideree comme fiable. Cela inclut la completude (la donnee n'est pas 
+vide), l'exactitude (la valeur est correcte), la coherence (le format est respecte 
+sur l'ensemble du jeu de donnees), et la fraicheur (la donnee est a jour).

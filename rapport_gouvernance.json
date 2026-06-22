@@ -1,0 +1,83 @@
+[
+  {
+    "nom_colonne": "id_patient",
+    "description": "Identifiant unique attribué à chaque patient pour le distinguer dans le système d'information de santé",
+    "type_donnee": "identifiant",
+    "est_ii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "Cet identifiant permet d'identifier directement un individu et de relier l'ensemble de ses données médicales, administratives et financières, constituant ainsi un point d'entrée vers des informations de santé hautement sensibles",
+    "regle_qualite": "La valeur doit respecter le format 'PAT-' suivi de 5 chiffres (ex: PAT-00231), être non nulle, unique dans la table et ne contenir aucun caractère spécial en dehors du tiret"
+  },
+  {
+    "nom_colonne": "nom_complet",
+    "description": "Contient le nom et le prénom de l'assuré ou du patient sous forme de chaîne de caractères combinée",
+    "type_donnee": "texte",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "Le nom complet est un identifiant direct d'une personne physique permettant son identification immédiate, classé comme donnée personnelle au sens du RGPD (Article 4)",
+    "regle_qualite": "La valeur ne doit pas être nulle ou vide, doit contenir au moins deux mots séparés par un espace, et ne doit comporter que des lettres, tirets, apostrophes et espaces (longueur entre 2 et 100 caractères)"
+  },
+  {
+    "nom_colonne": "date_naissance",
+    "description": "Date de naissance de l'assuré ou du bénéficiaire au format ISO 8601 (AAAA-MM-JJ)",
+    "type_donnee": "date",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "La date de naissance est une donnée à caractère personnel directement identifiante, permettant de contribuer à l'identification unique d'un individu et protégée par le RGPD ; combinée à d'autres données de santé, elle renforce le risque de ré-identification",
+    "regle_qualite": "La valeur doit respecter le format AAAA-MM-JJ, être une date valide (mois entre 01-12, jour cohérent avec le mois), et correspondre à une date comprise entre 1900-01-01 et la date du jour (aucune date future autorisée)"
+  },
+  {
+    "nom_colonne": "numero_secu",
+    "description": "Numéro de sécurité sociale à 13 chiffres permettant d'identifier de façon unique un assuré au sein du système de santé français",
+    "type_donnee": "identifiant",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "Le numéro de sécurité sociale est un identifiant direct et unique de la personne physique, encodant des informations personnelles telles que le sexe, l'année et le mois de naissance ainsi que le département de naissance, classé comme donnée sensible par la CNIL et soumis à une protection renforcée au titre du RGPD",
+    "regle_qualite": "La valeur doit être une chaîne de 13 chiffres exactement, commençant par 1 ou 2 (sexe), suivie de 2 chiffres pour l'année de naissance, 2 chiffres pour le mois (01-12), et les chiffres restants pour le lieu et l'ordre de naissance ; aucune valeur nulle ou dupliquée ne doit être tolérée"
+  },
+  {
+    "nom_colonne": "email",
+    "description": "Adresse électronique personnelle de l'assuré ou du bénéficiaire, utilisée pour les communications et notifications",
+    "type_donnee": "texte",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "L'adresse email est un identifiant unique permettant d'identifier et de contacter directement une personne physique, constituant une donnée personnelle au sens du RGPD",
+    "regle_qualite": "La valeur doit respecter le format standard d'une adresse email (présence d'un '@', d'un domaine valide et d'une extension), être non nulle et ne pas dépasser 254 caractères"
+  },
+  {
+    "nom_colonne": "code_postal",
+    "description": "Code postal de la commune de résidence ou d'exercice de l'assuré ou du professionnel de santé",
+    "type_donnee": "texte",
+    "est_pii": true,
+    "niveau_sensibilite": "moyen",
+    "raison_pii": "Le code postal est une donnée de localisation qui, combinée à d'autres informations (nom, date de naissance, pathologie), permet de contribuer à l'identification indirecte d'une personne physique, notamment dans les zones à faible densité de population",
+    "regle_qualite": "La valeur doit être une chaîne de 5 chiffres exactement, comprise entre 01000 et 98999, et correspondre à un code postal officiel du territoire français (y compris DOM)"
+  },
+  {
+    "nom_colonne": "diagnostic",
+    "description": "Contient le diagnostic médical posé pour un patient, décrivant la pathologie ou l'affection identifiée",
+    "type_donnee": "texte",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "Le diagnostic médical constitue une donnée de santé au sens du RGPD (article 9), catégorie spéciale de données personnelles sensibles, car il révèle des informations sur l'état de santé d'un individu identifiable",
+    "regle_qualite": "La valeur ne doit pas être nulle ou vide, doit contenir au minimum 3 caractères, et devrait idéalement correspondre à une terminologie médicale standardisée (CIM-10 ou SNOMED-CT)"
+  },
+  {
+    "nom_colonne": "date_consultation",
+    "description": "Date à laquelle le patient a eu une consultation médicale auprès d'un professionnel de santé",
+    "type_donnee": "date",
+    "est_pii": true,
+    "niveau_sensibilite": "élevé",
+    "raison_pii": "Une date de consultation médicale est une donnée de santé au sens du RGPD (article 9), car elle révèle qu'une personne a eu recours à des soins à une date précise, permettant potentiellement d'inférer un état de santé ou un suivi médical",
+    "regle_qualite": "La date doit respecter le format ISO 8601 (YYYY-MM-DD), ne pas être antérieure au 01/01/1900, ne pas être postérieure à la date du jour, et ne pas être nulle"
+  },
+  {
+    "nom_colonne": "montant_remboursement",
+    "description": "Montant financier remboursé par l'assurance maladie à l'assuré pour une prestation de santé donnée, exprimé en euros",
+    "type_donnee": "nombre",
+    "est_pii": false,
+    "niveau_sensibilite": "moyen",
+    "raison_pii": null,
+    "regle_qualite": "La valeur doit être un nombre décimal positif ou égal à zéro, avec au maximum 2 décimales, et ne peut pas dépasser le montant total de l'acte facturé"
+  }
+]
